@@ -1,0 +1,317 @@
+{
+  "description": "PhysX single-step joint-tracking response calibration for the 20-DOF Shadow Dexterous Hand in Isaac Gym.",
+  "simulation_settings": {
+    "dt_sec": 0.01667,
+    "control_frequency_hz": 60.0,
+    "sim_substeps": 2,
+    "use_relative_control": false,
+    "actions_moving_average": 1.0,
+    "num_parallel_envs": 2048,
+    "total_valid_joint_step_samples": 223415
+  },
+  "conversion_formula": "kappa_i = -ln(1 - beta_i) / dt  (exact ZOH equivalence between dot{x}_i = kappa_i (u_i - x_i) and x_i(k+1) = x_i(k) + beta_i (u_i(k) - x_i(k)))",
+  "global_summary_static_from_rest": {
+    "mean": 0.07238,
+    "mean_of_20_joint_means": 0.07262,
+    "median": 0.07591,
+    "p10": 0.04502,
+    "p90": 0.08471,
+    "std": 0.01578,
+    "min_joint_mean": 0.03496,
+    "max_joint_mean": 0.08391
+  },
+  "per_finger_summary_static_from_rest": {
+    "WR": {
+      "mean": 0.04106,
+      "mean_of_joint_means": 0.04106,
+      "median": 0.04012,
+      "p10": 0.03078,
+      "p90": 0.05232
+    },
+    "FF": {
+      "mean": 0.07724,
+      "mean_of_joint_means": 0.07725,
+      "median": 0.07634,
+      "p10": 0.07113,
+      "p90": 0.08538
+    },
+    "MF": {
+      "mean": 0.07713,
+      "mean_of_joint_means": 0.07714,
+      "median": 0.07637,
+      "p10": 0.07093,
+      "p90": 0.08538
+    },
+    "RF": {
+      "mean": 0.07701,
+      "mean_of_joint_means": 0.07703,
+      "median": 0.07631,
+      "p10": 0.07105,
+      "p90": 0.08543
+    },
+    "LF": {
+      "mean": 0.07091,
+      "mean_of_joint_means": 0.07065,
+      "median": 0.0755,
+      "p10": 0.04196,
+      "p90": 0.08499
+    },
+    "TH": {
+      "mean": 0.07873,
+      "mean_of_joint_means": 0.07868,
+      "median": 0.08194,
+      "p10": 0.0657,
+      "p90": 0.0849
+    }
+  },
+  "per_dof_20": [
+    {
+      "act_idx": 0,
+      "joint_name": "A_WRJ1",
+      "finger": "WR",
+      "stiffness": 5.0,
+      "damping": 0.5,
+      "static_beta_mean": 0.03496,
+      "static_kappa_s_inv": 2.1351,
+      "dynamic_rollout_beta_median": 0.11713,
+      "dynamic_rollout_kappa_s_inv": 7.4746,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 1,
+      "joint_name": "A_WRJ0",
+      "finger": "WR",
+      "stiffness": 5.0,
+      "damping": 0.5,
+      "static_beta_mean": 0.04715,
+      "static_kappa_s_inv": 2.8979,
+      "dynamic_rollout_beta_median": 0.11105,
+      "dynamic_rollout_kappa_s_inv": 7.0629,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 2,
+      "joint_name": "A_FFJ3",
+      "finger": "FF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07688,
+      "static_kappa_s_inv": 4.7998,
+      "dynamic_rollout_beta_median": 0.12874,
+      "dynamic_rollout_kappa_s_inv": 8.2689,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 3,
+      "joint_name": "A_FFJ2",
+      "finger": "FF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07357,
+      "static_kappa_s_inv": 4.585,
+      "dynamic_rollout_beta_median": 0.11702,
+      "dynamic_rollout_kappa_s_inv": 7.4672,
+      "num_static_samples": 10210
+    },
+    {
+      "act_idx": 4,
+      "joint_name": "A_FFJ1",
+      "finger": "FF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.08131,
+      "static_kappa_s_inv": 5.0884,
+      "dynamic_rollout_beta_median": 0.14486,
+      "dynamic_rollout_kappa_s_inv": 9.3894,
+      "num_static_samples": 10298
+    },
+    {
+      "act_idx": 5,
+      "joint_name": "A_MFJ3",
+      "finger": "MF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07679,
+      "static_kappa_s_inv": 4.7939,
+      "dynamic_rollout_beta_median": 0.10325,
+      "dynamic_rollout_kappa_s_inv": 6.5387,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 6,
+      "joint_name": "A_MFJ2",
+      "finger": "MF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07336,
+      "static_kappa_s_inv": 4.5714,
+      "dynamic_rollout_beta_median": 0.07364,
+      "dynamic_rollout_kappa_s_inv": 4.5895,
+      "num_static_samples": 10139
+    },
+    {
+      "act_idx": 7,
+      "joint_name": "A_MFJ1",
+      "finger": "MF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.08128,
+      "static_kappa_s_inv": 5.0864,
+      "dynamic_rollout_beta_median": 0.10778,
+      "dynamic_rollout_kappa_s_inv": 6.8426,
+      "num_static_samples": 10203
+    },
+    {
+      "act_idx": 8,
+      "joint_name": "A_RFJ3",
+      "finger": "RF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07669,
+      "static_kappa_s_inv": 4.7874,
+      "dynamic_rollout_beta_median": 0.09358,
+      "dynamic_rollout_kappa_s_inv": 5.8952,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 9,
+      "joint_name": "A_RFJ2",
+      "finger": "RF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07322,
+      "static_kappa_s_inv": 4.5623,
+      "dynamic_rollout_beta_median": 0.13198,
+      "dynamic_rollout_kappa_s_inv": 8.4924,
+      "num_static_samples": 10420
+    },
+    {
+      "act_idx": 10,
+      "joint_name": "A_RFJ1",
+      "finger": "RF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.08117,
+      "static_kappa_s_inv": 5.0792,
+      "dynamic_rollout_beta_median": 0.14166,
+      "dynamic_rollout_kappa_s_inv": 9.1653,
+      "num_static_samples": 10420
+    },
+    {
+      "act_idx": 11,
+      "joint_name": "A_LFJ4",
+      "finger": "LF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.05086,
+      "static_kappa_s_inv": 3.1319,
+      "dynamic_rollout_beta_median": 0.12831,
+      "dynamic_rollout_kappa_s_inv": 8.2393,
+      "num_static_samples": 10345
+    },
+    {
+      "act_idx": 12,
+      "joint_name": "A_LFJ3",
+      "finger": "LF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07755,
+      "static_kappa_s_inv": 4.8433,
+      "dynamic_rollout_beta_median": 0.12544,
+      "dynamic_rollout_kappa_s_inv": 8.0421,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 13,
+      "joint_name": "A_LFJ2",
+      "finger": "LF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07302,
+      "static_kappa_s_inv": 4.5494,
+      "dynamic_rollout_beta_median": 0.08486,
+      "dynamic_rollout_kappa_s_inv": 5.3207,
+      "num_static_samples": 10008
+    },
+    {
+      "act_idx": 14,
+      "joint_name": "A_LFJ1",
+      "finger": "LF",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.08118,
+      "static_kappa_s_inv": 5.0799,
+      "dynamic_rollout_beta_median": 0.12672,
+      "dynamic_rollout_kappa_s_inv": 8.1299,
+      "num_static_samples": 10203
+    },
+    {
+      "act_idx": 15,
+      "joint_name": "A_THJ4",
+      "finger": "TH",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.0835,
+      "static_kappa_s_inv": 5.2316,
+      "dynamic_rollout_beta_median": 0.15933,
+      "dynamic_rollout_kappa_s_inv": 10.4134,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 16,
+      "joint_name": "A_THJ3",
+      "finger": "TH",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07198,
+      "static_kappa_s_inv": 4.4821,
+      "dynamic_rollout_beta_median": 0.14735,
+      "dynamic_rollout_kappa_s_inv": 9.5644,
+      "num_static_samples": 10295
+    },
+    {
+      "act_idx": 17,
+      "joint_name": "A_THJ2",
+      "finger": "TH",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.07233,
+      "static_kappa_s_inv": 4.5048,
+      "dynamic_rollout_beta_median": 0.15036,
+      "dynamic_rollout_kappa_s_inv": 9.7766,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 18,
+      "joint_name": "A_THJ1",
+      "finger": "TH",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.08169,
+      "static_kappa_s_inv": 5.1132,
+      "dynamic_rollout_beta_median": 0.15484,
+      "dynamic_rollout_kappa_s_inv": 10.0938,
+      "num_static_samples": 12288
+    },
+    {
+      "act_idx": 19,
+      "joint_name": "A_THJ0",
+      "finger": "TH",
+      "stiffness": 1.0,
+      "damping": 0.1,
+      "static_beta_mean": 0.08391,
+      "static_kappa_s_inv": 5.2584,
+      "dynamic_rollout_beta_median": 0.15043,
+      "dynamic_rollout_kappa_s_inv": 9.7815,
+      "num_static_samples": 10282
+    }
+  ],
+  "global_summary_dynamic_rollout": {
+    "mean_beta_across_20_dofs": 0.124917,
+    "median_beta_across_20_dofs": 0.127515,
+    "min_beta_across_20_dofs": 0.07364,
+    "max_beta_across_20_dofs": 0.15933,
+    "implied_kappa_from_mean_beta_s_inv": 8.0062,
+    "implied_kappa_from_median_beta_s_inv": 8.1846
+  }
+}

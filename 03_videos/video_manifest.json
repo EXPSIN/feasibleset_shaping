@@ -1,0 +1,159 @@
+{
+  "description": "Paired 1080p30 comparison videos for the 20-DOF Shadow Dexterous Hand pen-spinning simulations across all 9 evaluated conditions (nominal, 4 joint-angle measurement noise levels, and 4 input disturbance levels).",
+  "overview_video": {
+    "filename": "paper_overview_demo.mp4",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frames": 1969,
+    "duration_s": 65.63,
+    "size_mb": 12.38,
+    "sha256": "9db7b196b0011f2208b62c655739991c40aada2a1a5348726925be5a8a9c446f",
+    "contents": [
+      "Title card",
+      "Section 5.1.2: Safety-critical control of a mobile robot with uncertain dynamics (Original vs. Shaped, n_A in {6, 12, 36})",
+      "Section 5.2.2: Anthropomorphic hand spinning a pen \u2014 Case (i) nominal, Case (ii) measurement noise (sigma_q = 0.02 rad), Case (iii) input disturbances (sigma_u = 0.05 rad)"
+    ]
+  },
+  "representative_trial_selection": "For each condition, among the 64 trials, the representative trial is selected as the one whose pen-spinning cycles under both controllers are closest to their respective medians.",
+  "collision_highlight_criterion": "Phalanx pairs are highlighted in red when the ellipsoid clearance min_{(i,j)} h_{ij}(x) + D_s - D < 0 (i.e., ellipsoid distance < D = 13.0 mm).",
+  "shadow_hand_all_conditions": [
+    {
+      "id": "01_nominal",
+      "filename": "01_nominal_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.0,
+      "sigma_u_rad": 0.0,
+      "representative_trial_id": 55,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.94,
+      "sha256": "678c6f711fa394c393a21501fbe93db80884d175264c3efe992e785cdf510a94"
+    },
+    {
+      "id": "02_meas_noise_0p01rad",
+      "filename": "02_meas_noise_0p01rad_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.01,
+      "sigma_u_rad": 0.0,
+      "representative_trial_id": 56,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.93,
+      "sha256": "9b41d36998b0859d9de550d6cd3bd54573b6865df8c7928387534e123c8d748e"
+    },
+    {
+      "id": "03_meas_noise_0p02rad",
+      "filename": "03_meas_noise_0p02rad_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.02,
+      "sigma_u_rad": 0.0,
+      "representative_trial_id": 0,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.86,
+      "sha256": "9fe989abbca49acb406c2fc0c27f1ec66c60e3780204c3d6f6703b4ccc433614"
+    },
+    {
+      "id": "04_meas_noise_0p03rad",
+      "filename": "04_meas_noise_0p03rad_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.03,
+      "sigma_u_rad": 0.0,
+      "representative_trial_id": 49,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.84,
+      "sha256": "db3aed054ed08864f31bc16fc15f1a4e17d5fa46841f317cdfd60c7441b91e62"
+    },
+    {
+      "id": "05_meas_noise_0p04rad",
+      "filename": "05_meas_noise_0p04rad_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.04,
+      "sigma_u_rad": 0.0,
+      "representative_trial_id": 53,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.62,
+      "sha256": "405f56ea1c2a64a53f92d3c452a2aab5dc0c06f0cbc5165c897cd68ec0cada69"
+    },
+    {
+      "id": "06_ctrl_perturb_0p025rad",
+      "filename": "06_ctrl_perturb_0p025rad_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.0,
+      "sigma_u_rad": 0.025,
+      "representative_trial_id": 41,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.9,
+      "sha256": "258f4ea2312a79177bae6fc1d27d710164dc7d2d557c4f0adbe3a3578f8c3c5d"
+    },
+    {
+      "id": "07_ctrl_perturb_0p05rad",
+      "filename": "07_ctrl_perturb_0p05rad_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.0,
+      "sigma_u_rad": 0.05,
+      "representative_trial_id": 35,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.82,
+      "sha256": "80460171192d7d0e11f5c2fd50973cb01b9cb73e2f8184bc5bc62adcef943357"
+    },
+    {
+      "id": "08_ctrl_perturb_0p075rad",
+      "filename": "08_ctrl_perturb_0p075rad_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.0,
+      "sigma_u_rad": 0.075,
+      "representative_trial_id": 49,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.59,
+      "sha256": "336344b1c16c31c4f5103e5932a3577de0572b52a4502a6de1054a98c76188f6"
+    },
+    {
+      "id": "09_ctrl_perturb_0p10rad",
+      "filename": "09_ctrl_perturb_0p10rad_original_vs_shaped.mp4",
+      "sigma_q_rad": 0.0,
+      "sigma_u_rad": 0.1,
+      "representative_trial_id": 36,
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 11.0,
+      "size_mb": 3.53,
+      "sha256": "7171a753a8e6c426be5ba8757fa3aff12a907ce00c02ec326e27b2d7f50553ca"
+    }
+  ]
+}

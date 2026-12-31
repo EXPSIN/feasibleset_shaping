@@ -1,0 +1,86 @@
+{
+  "description": "Verification of the idealized continuous-time first-order joint-tracking model dot{x} = K(u - x) for the 20-DOF Shadow Dexterous Hand in Isaac Gym (60 Hz, actionsMovingAverage = 1.0, PhysX PD targets clipped to URDF joint limits).",
+  "cbf_scale_invariance_note": "For K = kappa * I_20 and gamma = 3.5 * kappa (kappa > 0), the positive scalar kappa cancels identically in the CBF inequalities nabla h_{ij}(x)^T K(x - u) - gamma [h_{ij}(x)]^+ <= 0 and in the shaping parameters l_{ij}(x), d_{ij}(x). Thus the original feasible set F(x), shaped feasible set S(x), QP solutions, and all closed-loop simulation results depend only on the ratio gamma / kappa = 3.5.",
+  "physx_2048env_dynamic_calibration": {
+    "mean_beta_across_20_dofs": 0.124917,
+    "median_beta_across_20_dofs": 0.127515,
+    "min_beta_across_20_dofs": 0.07364,
+    "max_beta_across_20_dofs": 0.15933,
+    "implied_kappa_from_mean_beta_s_inv": 8.0062,
+    "implied_kappa_from_median_beta_s_inv": 8.1846
+  },
+  "trajectory_verification": {
+    "shaped_nominal": {
+      "steps": 600,
+      "duration_s": 9.9833,
+      "dt_s": 0.016667,
+      "global_1step_ols_beta": 0.124894,
+      "global_1step_ols_kappa_s_inv": 8.0046,
+      "global_1step_r2": 0.8494,
+      "global_1step_pearson_r": 0.9217,
+      "global_1step_rmse_rad": 0.01522,
+      "openloop_10s_at_ols_kappa": {
+        "kappa_s_inv": 8.0046,
+        "r2": 0.9737,
+        "rmse_rad": 0.04617
+      },
+      "openloop_10s_at_kappa_8p0": {
+        "kappa_s_inv": 8.0,
+        "r2": 0.9736,
+        "rmse_rad": 0.04622
+      },
+      "openloop_10s_per_joint_diagonal_K": {
+        "mean_kappa_s_inv": 7.7295,
+        "median_kappa_s_inv": 8.0386,
+        "min_kappa_s_inv": 5.7097,
+        "max_kappa_s_inv": 9.2878,
+        "r2": 0.9701,
+        "rmse_rad": 0.04918,
+        "per_joint_r2_min": 0.8339,
+        "per_joint_r2_median": 0.9774,
+        "per_joint_r2_max": 0.9973
+      },
+      "openloop_10s_optimal_scalar_kappa": {
+        "kappa_s_inv": 9.5,
+        "r2": 0.9817,
+        "rmse_rad": 0.03851
+      }
+    },
+    "original_nominal": {
+      "steps": 600,
+      "duration_s": 9.9833,
+      "dt_s": 0.016667,
+      "global_1step_ols_beta": 0.124159,
+      "global_1step_ols_kappa_s_inv": 7.9543,
+      "global_1step_r2": 0.8452,
+      "global_1step_pearson_r": 0.9194,
+      "global_1step_rmse_rad": 0.02139,
+      "openloop_10s_at_ols_kappa": {
+        "kappa_s_inv": 7.9543,
+        "r2": 0.942,
+        "rmse_rad": 0.068
+      },
+      "openloop_10s_at_kappa_8p0": {
+        "kappa_s_inv": 8.0,
+        "r2": 0.9427,
+        "rmse_rad": 0.06758
+      },
+      "openloop_10s_per_joint_diagonal_K": {
+        "mean_kappa_s_inv": 7.7776,
+        "median_kappa_s_inv": 7.7287,
+        "min_kappa_s_inv": 6.5843,
+        "max_kappa_s_inv": 9.2596,
+        "r2": 0.9426,
+        "rmse_rad": 0.06765,
+        "per_joint_r2_min": 0.6644,
+        "per_joint_r2_median": 0.9518,
+        "per_joint_r2_max": 0.9912
+      },
+      "openloop_10s_optimal_scalar_kappa": {
+        "kappa_s_inv": 9.3,
+        "r2": 0.9521,
+        "rmse_rad": 0.06177
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+condition,method,num_trials,min_clearance_mean_mm,min_clearance_std_mm,trials_without_collision_or_drop,time_without_collision_or_drop_mean_s,time_without_collision_or_drop_std_s,pen_spinning_cycles_mean,pen_spinning_cycles_std,tracking_error_mean_rad,tracking_error_std_rad,control_increment_mean_rad,control_increment_std_rad,qp_solve_time_mean_ms,qp_solve_time_std_ms
+Nominal,Original,64,-7.4714,2.065,0,0.2896,0.8225,9.2036,2.9673,2.9971,1.772,1.414,0.4049,3.3583,0.9794
+Nominal,Shaped,64,1.5327,0.5845,61,9.6786,1.5003,5.5734,2.0439,1.5775,0.2607,0.8279,0.2266,0.1684,0.0364
+Measurement noise (sigma_q = 0.02 rad),Original,64,-7.7267,2.1525,1,0.3214,1.2322,9.4175,2.0753,2.8294,1.5961,1.4508,0.3477,2.7124,0.9215
+Measurement noise (sigma_q = 0.02 rad),Shaped,64,1.083,0.7669,54,8.8753,2.7457,5.0126,1.9945,1.6654,0.2955,0.9433,0.1999,0.1796,0.0403
+Input disturbance (sigma_u = 0.05 rad),Original,64,-8.3763,2.5128,0,0.175,0.1548,7.7174,2.8777,3.1611,2.308,1.5317,0.5259,3.1263,1.1466
+Input disturbance (sigma_u = 0.05 rad),Shaped,64,0.8385,0.8958,50,8.6669,2.8666,4.8008,1.7292,1.6705,0.3094,0.938,0.1397,0.177,0.0405

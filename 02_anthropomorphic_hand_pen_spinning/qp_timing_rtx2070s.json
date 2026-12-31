@@ -1,0 +1,28 @@
+{
+  "description": "Online OSQP solve-time comparison for the 20-DOF Shadow Dexterous Hand QPs evaluated on an NVIDIA GeForce RTX 2070 SUPER GPU (64 parallel trials per condition, identical solver settings).",
+  "hardware": "NVIDIA GeForce RTX 2070 SUPER GPU",
+  "solver": "OSQP (jaxopt.BoxOSQP, identical tolerance and iteration settings for both controllers)",
+  "conditions": {
+    "nominal": {
+      "original_per_step_mean_ms": 3.3583,
+      "original_per_step_std_ms": 0.9794,
+      "shaped_per_step_mean_ms": 0.1684,
+      "shaped_per_step_std_ms": 0.0364,
+      "speedup_ratio": 19.94
+    },
+    "meas_noise_0.02rad": {
+      "original_per_step_mean_ms": 2.7124,
+      "original_per_step_std_ms": 0.9215,
+      "shaped_per_step_mean_ms": 0.1796,
+      "shaped_per_step_std_ms": 0.0403,
+      "speedup_ratio": 15.1
+    },
+    "input_disturb_0.05rad": {
+      "original_per_step_mean_ms": 3.1263,
+      "original_per_step_std_ms": 1.1466,
+      "shaped_per_step_mean_ms": 0.177,
+      "shaped_per_step_std_ms": 0.0405,
+      "speedup_ratio": 17.66
+    }
+  }
+}
