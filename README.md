@@ -1,5 +1,7 @@
 # Supplementary Materials: Feasible-Set Shaping for Lipschitz Continuity of Optimization-Based Nonlinear Controllers
 
+**English** | [简体中文](README_zh.md)
+
 **Authors:** Si Wu, Tengfei Liu, Yiguang Hong, Zhong-Ping Jiang, and Tianyou Chai
 
 This repository provides supplementary materials supporting the model verification and numerical simulation studies in the manuscript *"Feasible-Set Shaping for Lipschitz Continuity of Optimization-Based Nonlinear Controllers"*.
