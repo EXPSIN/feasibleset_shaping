@@ -1,28 +1,79 @@
 {
-  "description": "Online OSQP solve-time comparison for the 20-DOF Shadow Dexterous Hand QPs evaluated on an NVIDIA GeForce RTX 2070 SUPER GPU (64 parallel trials per condition, identical solver settings).",
+  "description": "Online OSQP solve-time comparison for the 20-DOF Shadow Dexterous Hand QPs evaluated on an NVIDIA GeForce RTX 2070 SUPER GPU (n_warmup = 20, n_timed = 200 steps, identical jaxopt.BoxOSQP settings). Table 1 in the manuscript reports batch_64 amortized per-instance QP solve time (whole-batch QP assembly + solve time divided by 64, excluding neural-network inference and geometry); single-instance batch_1 timings and OSQP iteration counts are reported alongside for completeness.",
   "hardware": "NVIDIA GeForce RTX 2070 SUPER GPU",
-  "solver": "OSQP (jaxopt.BoxOSQP, identical tolerance and iteration settings for both controllers)",
+  "solver": "OSQP (jaxopt.BoxOSQP, FP32, tol=1e-4, maxiter=400, rho_start=1.0, identical settings for both controllers)",
+  "timing_protocol": {
+    "n_warmup_steps": 20,
+    "n_timed_steps": 200,
+    "table1_metric": "batch_64 amortized per-instance QP solve time (ms), mean +/- population SD over 200 timed steps",
+    "note": "60 Hz is the Isaac Gym simulation control update rate; single-instance total step times (NN + geometry + QP in eager PyTorch/JAX) exceed 16.67 ms for both controllers."
+  },
   "conditions": {
     "nominal": {
       "original_per_step_mean_ms": 3.3583,
       "original_per_step_std_ms": 0.9794,
       "shaped_per_step_mean_ms": 0.1684,
       "shaped_per_step_std_ms": 0.0364,
-      "speedup_ratio": 19.94
+      "speedup_ratio": 19.95,
+      "batch_1_original_qp_mean_ms": 41.0464,
+      "batch_1_original_qp_std_ms": 18.3379,
+      "batch_1_shaped_qp_mean_ms": 9.3428,
+      "batch_1_shaped_qp_std_ms": 1.3944,
+      "batch_1_qp_speedup_ratio": 4.39,
+      "batch_1_original_total_mean_ms": 81.1876,
+      "batch_1_shaped_total_mean_ms": 49.4199,
+      "osqp_iters_batch_64_mean": {
+        "original": 65.92,
+        "shaped": 20.36
+      },
+      "osqp_iters_batch_1_mean": {
+        "original": 63.18,
+        "shaped": 20.2
+      }
     },
     "meas_noise_0.02rad": {
       "original_per_step_mean_ms": 2.7124,
       "original_per_step_std_ms": 0.9215,
       "shaped_per_step_mean_ms": 0.1796,
       "shaped_per_step_std_ms": 0.0403,
-      "speedup_ratio": 15.1
+      "speedup_ratio": 15.11,
+      "batch_1_original_qp_mean_ms": 45.1838,
+      "batch_1_original_qp_std_ms": 29.7101,
+      "batch_1_shaped_qp_mean_ms": 9.3877,
+      "batch_1_shaped_qp_std_ms": 1.2773,
+      "batch_1_qp_speedup_ratio": 4.81,
+      "batch_1_original_total_mean_ms": 84.7239,
+      "batch_1_shaped_total_mean_ms": 50.0098,
+      "osqp_iters_batch_64_mean": {
+        "original": 63.74,
+        "shaped": 20.44
+      },
+      "osqp_iters_batch_1_mean": {
+        "original": 69.63,
+        "shaped": 20.35
+      }
     },
     "input_disturb_0.05rad": {
       "original_per_step_mean_ms": 3.1263,
       "original_per_step_std_ms": 1.1466,
       "shaped_per_step_mean_ms": 0.177,
       "shaped_per_step_std_ms": 0.0405,
-      "speedup_ratio": 17.66
+      "speedup_ratio": 17.66,
+      "batch_1_original_qp_mean_ms": 41.6569,
+      "batch_1_original_qp_std_ms": 22.8018,
+      "batch_1_shaped_qp_mean_ms": 9.2767,
+      "batch_1_shaped_qp_std_ms": 1.2278,
+      "batch_1_qp_speedup_ratio": 4.49,
+      "batch_1_original_total_mean_ms": 81.5291,
+      "batch_1_shaped_total_mean_ms": 49.9396,
+      "osqp_iters_batch_64_mean": {
+        "original": 64.51,
+        "shaped": 20.28
+      },
+      "osqp_iters_batch_1_mean": {
+        "original": 63.6,
+        "shaped": 20.0
+      }
     }
   }
 }

@@ -9,7 +9,7 @@ This folder contains the simulation result datasets for Section 5.1.2 (Figures 4
 - **Plant dynamics:** $\dot{x} = u + \tilde{u}$, $\dot{v} = A_s(v - u)$ with $\tilde{u} = v - u$ and $A_s = [-6, 0; -c_c, -6]$ ($c_c = -10$).
 - **Initial condition:** $x(0) = [-6; 0]$, $v(0) = [0; 0]$; reference velocity $-\eta = [5; 0]$ ($R = I_2$, $\eta = [-5; 0]$).
 - **Obstacles:** Two discs centered at $o_1 = [0; 1]$ and $o_2 = [0; -1]$ with radius $D = 0.9\text{ m}$.
-- **Numerical integration & QP solver:** Fixed-step fourth-order Runge–Kutta (RK4) with step size $\Delta t = 0.01\text{ s}$ until $[x]_1 \ge 3$; MATLAB `quadprog` (`active-set`, constraint and optimality tolerances $10^{-10}$).
+- **Numerical integration & QP solver:** Fixed-step fourth-order Runge–Kutta (RK4) with step size $\Delta t = 0.01\text{ s}$ until $[x]_1 \ge 3$; MATLAB `quadprog` (`active-set`, constraint and optimality tolerances $10^{-10}$). The reported command change rate $\dot{u}(t_k)$ and peak $\lvert \dot{u} \rvert_{\max}$ are computed via backward finite difference $(u(t_k) - u(t_{k-1}))/\Delta t$ at $\Delta t = 0.01\text{ s}$ (with $\dot{u}(t_0) = 0$).
 - **CBF and shaping parameters:** $\gamma = 2.5$, $\epsilon_h = 0.4$, $k_A = 2$, and regular $n_A$-gon positive-spanning matrices $A$ with $n_A \in \{6, 12, 36\}$ ($\mu_A = \cos(\pi/n_A)$).
 
 ---
