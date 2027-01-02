@@ -9,8 +9,8 @@
     "fps": 30,
     "frames": 1969,
     "duration_s": 65.63,
-    "size_mb": 12.38,
-    "sha256": "9db7b196b0011f2208b62c655739991c40aada2a1a5348726925be5a8a9c446f",
+    "size_mb": 11.97,
+    "sha256": "ad4b9ca0fcb22f7d6d5d5432b97e76fd03dad919510961080a24015e81eb922c",
     "contents": [
       "Title card",
       "Section 5.1.2: Safety-critical control of a mobile robot with uncertain dynamics (Original vs. Shaped, n_A in {6, 12, 36})",

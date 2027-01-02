@@ -19,7 +19,7 @@
 
 [![Mobile Robot Safety-Critical Control Demo](03_videos/previews/demo_01_mobile_robot.gif)](03_videos/paper_overview_demo.mp4)
 
-*实时对比移动机器人运动轨迹、原始可行集 $\mathcal{F}(x)$ 与重塑可行集 $\mathcal{S}(x)$（$n_A \in \{6, 12, 36\}$）的演化过程以及速度指令变化率 $\lvert \dot{u} \rvert$。采用原始可行集的控制器在穿过双障碍物间隙时出现剧烈跳变（$\lvert \dot{u} \rvert_{\max} = 164.25\text{ m/s}^2$）并与下方障碍物发生碰撞；采用重塑可行集的三种控制器指令变化平稳（$\lvert \dot{u} \rvert_{\max} \le 8.44\text{ m/s}^2$），全程保持安全。*
+*实时对比移动机器人运动轨迹、原始可行集 $\mathcal{F}(x)$ 与重塑可行集 $\mathcal{S}(x)$（$n_A \in \{6, 12, 36\}$）的演化过程以及速度指令变化率 $\lvert \dot{u} \rvert$。采用原始可行集的控制器在穿过双障碍物间隙时出现剧烈跳变（$\lvert \dot{u} \rvert_{\max} = 272.31\text{ m/s}^2$）并与下方障碍物发生碰撞；采用重塑可行集的三种控制器指令变化平稳（$\lvert \dot{u} \rvert_{\max} \le 12.20\text{ m/s}^2$），全程保持安全。*
 
 ### 2. 20 自由度仿人灵巧手转笔控制（Section 5.2.2）
 
@@ -49,7 +49,7 @@
 ## 核心结果概览
 
 1. **移动机器人安全关键控制（Section 5.1.2）：**
-   在存在未建模执行器动态的情况下（定步长 RK4，步长 $\Delta t = 0.01\text{ s}$），基于原始可行集的控制器出现显著的速度指令变化率尖峰（$\lvert \dot{u} \rvert_{\max} = 164.25\text{ m/s}^2$，按 $\Delta t = 0.01\text{ s}$ 后向差分计算），导致机器人与下方障碍物发生碰撞（$\min_i \lvert x - o_i \rvert = 0.7381\text{ m} < D = 0.9\text{ m}$）。采用可行集重塑（$n_A \in \{6, 12, 36\}$）后，控制指令变化平缓（$\lvert \dot{u} \rvert_{\max} \le 8.44\text{ m/s}^2$），机器人全程安全通过（$\min_i \lvert x - o_i \rvert \in [0.9448,\, 0.9889]\text{ m} > D$）。
+   在存在未建模执行器动态的情况下（定步长 RK4，步长 $\Delta t = 0.01\text{ s}$，采用距离型 CBF $h_i(x) = \lvert x - o_i \rvert - D$，$\gamma = 2.5$，$\epsilon_h = 0.22$），基于原始可行集的控制器出现显著的速度指令变化率尖峰（$\lvert \dot{u} \rvert_{\max} = 272.31\text{ m/s}^2$，按 $\Delta t = 0.01\text{ s}$ 后向差分计算），导致机器人与下方障碍物发生碰撞（$\min_i \lvert x - o_i \rvert = 0.7596\text{ m} < D = 0.9\text{ m}$）。采用可行集重塑（$n_A \in \{6, 12, 36\}$）后，控制指令变化平缓（$\lvert \dot{u} \rvert_{\max} \le 12.20\text{ m/s}^2$），机器人全程安全通过（$\min_i \lvert x - o_i \rvert \in [0.9430,\, 0.9896]\text{ m} > D$）。
 
 2. **20 自由度仿人灵巧手——模型验证与转笔控制（Section 5.2.2）：**
    - **一阶惯性关节跟踪模型验证：** 在 2048 并行环境 PhysX 标定（20 个驱动关节在 $60\text{ Hz}$ 下的 223,415 个静态步样本及逐关节动态响应中位数）及基于限幅后执行器指令的 $10\text{ s}$ 闭环转笔轨迹验证中，20 个驱动关节良好符合 $\dot{x} = \kappa (u - x)$，辨识增益 $\kappa \approx 8.0\text{ s}^{-1}$（$10\text{ s}$ 纯开环前推验证：重塑控制器 $R^2 = 0.974$、$\text{RMSE} = 0.046\text{ rad}$；原始控制器 $R^2 = 0.943$、$\text{RMSE} = 0.068\text{ rad}$）。详见 [`02_anthropomorphic_hand_pen_spinning/model_verification/fig_first_order_lag_verification.png`](02_anthropomorphic_hand_pen_spinning/model_verification/fig_first_order_lag_verification.png)。
